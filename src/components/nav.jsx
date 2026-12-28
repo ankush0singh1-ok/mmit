@@ -38,14 +38,20 @@ const css = `
 .liquid-warp .lg-glass { backdrop-filter: url(#liquid-flow) blur(3px) saturate(1.6); }
 .lg-glass::after { content: ""; position: absolute; inset: -60% -20%; background: radial-gradient(circle at 30% 50%, rgba(255,255,255,.75), transparent 22%), radial-gradient(circle at 70% 45%, rgba(255,255,255,.5), transparent 18%); animation: lg-live 7s ease-in-out infinite alternate; }
 @keyframes lg-live { from { transform: translateX(-18%); } to { transform: translateX(18%); } }
-.lg-row { position: relative; display: flex; gap: 4px; width: max-content; max-width: 100%; margin: 0 auto; padding: 8px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+.lg-row { position: relative; display: flex; gap: 4px; width: max-content; max-width: calc(100% - 64px); margin: 0 auto; padding: 8px 4px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
 .lg-link { flex: 0 0 auto; border: 1px solid transparent; border-radius: 999px; background: none; padding: 9px 14px; font-size: 16px; font-weight: 500; line-height: 1.2; color: #111; text-decoration: none; text-shadow: 0 0 6px #fff; }
-.lg-link:hover, .lg-link.active, .lg-link.open { color: #000; background: rgba(255,255,255,.6); border-color: #fff; box-shadow: inset 1px 1px 2px #fff, 0 3px 10px rgba(0,0,0,.15); }
+.lg-link { position: relative; z-index: 1; }
+.lg-link:hover, .lg-link.active, .lg-link.open { color: #000; }
+.lg-pill { position: absolute; top: 8px; bottom: 8px; left: 0; border-radius: 999px; background: rgba(255,255,255,.65); border: 1px solid #fff; box-shadow: inset 1px 1px 2px #fff, 0 3px 10px rgba(0,0,0,.18); transition: transform .45s cubic-bezier(.34,1.4,.5,1), width .45s; }
+.lg-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; width: 28px; height: 36px; border: 0; background: none; font-size: 24px; color: #111; text-shadow: 0 0 6px #fff; animation: lg-nudge .9s ease-in-out infinite alternate; }
+@keyframes lg-nudge { to { transform: translateX(var(--nudge)); } }
+.lg-slide { animation: lg-in .35s ease-out; }
+@keyframes lg-in { from { opacity: 0; translate: var(--from) 0; } }
 .lg-panel { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: min(320px, 100%); padding: 8px; border-radius: 22px; background: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid #fff; box-shadow: 0 14px 34px rgba(0,0,0,.2); }
 .lg-panel a { display: block; padding: 11px 14px; border-radius: 14px; color: #111; text-decoration: none; }
 .lg-panel a:hover { background: rgba(0,0,0,.07); }
 @media (max-width: 992px) { .lg-link { font-size: 14px; padding: 8px 11px; } }
-@media (prefers-reduced-motion: reduce) { .lg-glass::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lg-glass::after, .lg-arrow, .lg-slide { animation: none; } .lg-pill { transition: none; } }
 `;
 
 const CommonMenu = () => {
@@ -71,6 +77,47 @@ const CommonMenu = () => {
   }, []);
 
   const current = menu.find((m) => m.label === open);
+  const active =
+    open || menu.find((m) => m.to === pathname || m.items?.some(([, to]) => to === pathname))?.label;
+
+  const rowRef = useRef(null);
+  const [pill, setPill] = useState({ x: 0, w: 0 });
+  const [more, setMore] = useState({ left: false, right: false });
+  const [dir, setDir] = useState(1);
+  const lastIndex = useRef(0);
+
+  const checkScroll = () => {
+    const row = rowRef.current;
+    setMore({
+      left: row.scrollLeft > 4,
+      right: row.scrollLeft + row.clientWidth < row.scrollWidth - 4,
+    });
+  };
+
+  const movePill = () => {
+    const el = rowRef.current.querySelector(`[data-label="${active}"]`);
+    setPill(el ? { x: el.offsetLeft, w: el.offsetWidth } : { x: 0, w: 0 });
+    return el;
+  };
+
+  useEffect(() => {
+    const row = rowRef.current;
+    const el = movePill();
+    if (el) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
+    const i = menu.findIndex((m) => m.label === active);
+    if (i >= 0) {
+      setDir(i >= lastIndex.current ? 1 : -1);
+      lastIndex.current = i;
+    }
+    const resize = new ResizeObserver(() => {
+      movePill();
+      checkScroll();
+    });
+    resize.observe(row);
+    return () => resize.disconnect();
+  }, [active]);
+
+  const slide = (step) => rowRef.current.scrollBy({ left: step, behavior: 'smooth' });
 
   return (
     <>
@@ -125,11 +172,19 @@ const CommonMenu = () => {
       <nav className="lg-wrap" ref={wrapRef}>
         <div className="lg-bar">
           <div className="lg-glass"></div>
-          <div className="lg-row">
+          {more.left && (
+            <button type="button" className="lg-arrow" aria-label="Scroll left" style={{ left: 4, '--nudge': '-4px' }} onClick={() => slide(-160)}>‹</button>
+          )}
+          {more.right && (
+            <button type="button" className="lg-arrow" aria-label="Scroll right" style={{ right: 4, '--nudge': '4px' }} onClick={() => slide(160)}>›</button>
+          )}
+          <div className="lg-row" ref={rowRef} onScroll={checkScroll}>
+            <span className="lg-pill" style={{ width: pill.w, transform: `translateX(${pill.x}px)`, opacity: pill.w ? 1 : 0 }}></span>
             {menu.map(({ label, to, items }) =>
               items ? (
                 <button
                   key={label}
+                  data-label={label}
                   type="button"
                   className={`lg-link ${open === label ? 'open' : ''}`}
                   aria-expanded={open === label}
@@ -138,7 +193,7 @@ const CommonMenu = () => {
                   {label} ▾
                 </button>
               ) : (
-                <NavLink key={label} to={to} className="lg-link" onClick={() => setOpen(null)}>
+                <NavLink key={label} data-label={label} to={to} className="lg-link" onClick={() => setOpen(null)}>
                   {label}
                 </NavLink>
               )
@@ -148,6 +203,7 @@ const CommonMenu = () => {
 
         {current && (
           <div className="lg-panel" onClick={() => setOpen(null)}>
+            <div key={open} className="lg-slide" style={{ '--from': `${dir * 40}px` }}>
             {current.items.map(([text, to]) =>
               to.startsWith('http') ? (
                 <a key={to} href={to}>{text}</a>
@@ -155,6 +211,7 @@ const CommonMenu = () => {
                 <Link key={to} to={to}>{text}</Link>
               )
             )}
+            </div>
           </div>
         )}
       </nav>
