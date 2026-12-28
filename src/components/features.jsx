@@ -88,6 +88,3 @@ const FeaturesFacilities = () => {
 }
 
 export default FeaturesFacilities;
-}
-
-export default FeaturesFacilities;
