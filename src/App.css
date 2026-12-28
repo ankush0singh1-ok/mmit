@@ -2,6 +2,23 @@
   position: relative;
   width: 100%;
 }
+.flux-nav-sticky-wrapper .flux-no-collapse-nav {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.flux-nav-sticky-wrapper .flux-link {
+  font-size: clamp(14px, 1.3vw, 18px) !important;
+}
+
+@media (max-width: 992px) {
+  .flux-nav-sticky-wrapper .flux-navbar .container-fluid {
+    justify-content: flex-start !important;
+  }
+  .flux-nav-sticky-wrapper .flux-no-collapse-nav {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
 .flux-nav-sticky-wrapper .flux-link {
   font-size: 18px !important;
 }
