@@ -90,13 +90,13 @@ const CommonMenu = () => {
                 <NavLink className="nav-link flux-link fw-medium" to="/">Home</NavLink>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">About</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>About</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/about">Vision & Mission</Link></li>
                 </ul>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">AICTE</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>AICTE</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/aicte/mandatory-disclosure">Mandatory Disclosure</Link></li>
                   <li><a className="dropdown-item" href="https://aicte.gov.in/">AICTE Feedback</a></li>
@@ -106,7 +106,7 @@ const CommonMenu = () => {
                 </ul>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Academics</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>Academics</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/academics/programme">Programme</Link></li>
                   <li><Link className="dropdown-item" to="/academics/syllabus">Syllabus</Link></li>
@@ -115,7 +115,7 @@ const CommonMenu = () => {
                 </ul>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Departments</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>Departments</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/departments/electronics">Electronics</Link></li>
                   <li><Link className="dropdown-item" to="/departments/computer-science">Computer Science</Link></li>
@@ -123,14 +123,14 @@ const CommonMenu = () => {
                 </ul>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Login</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>Login</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/login-faculty">Faculty</Link></li>
                   <li><Link className="dropdown-item" to="/login-mmit-admin">Admin</Link></li>
                 </ul>
               </li>
               <li className="nav-item dropdown flux-nav-item">
-                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Placement</NavLink>
+                <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}'>Placement</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/placement/placed-students">Placed Students</Link></li>
                   <li><Link className="dropdown-item" to="/placement/mass-placed">Mass Placed</Link></li>
