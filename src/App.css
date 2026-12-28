@@ -2,6 +2,43 @@
   position: relative;
   width: 100%;
 }
+/* Parents must not filter, or the glass cannot see the page behind it */
+.flux-nav-sticky-wrapper .flux-navbar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+}
+
+.flux-nav-sticky-wrapper .flux-navbar-background {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.25) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: inset 2px 2px 3px rgba(255, 255, 255, 0.9),
+    inset -8px -8px 18px rgba(255, 255, 255, 0.3),
+    0 10px 30px rgba(0, 0, 30, 0.18);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  backdrop-filter: blur(12px) saturate(1.6);
+}
+
+.liquid-warp .flux-nav-sticky-wrapper .flux-navbar-background {
+  backdrop-filter: url(#liquid-flow) blur(3px) saturate(1.6);
+}
+
+.flux-nav-sticky-wrapper .flux-link {
+  color: #111 !important;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.flux-nav-sticky-wrapper .flux-dropdown {
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid #fff;
+  border-radius: 18px;
+}
+
 
 .flux-logo {
   width: 70px;
