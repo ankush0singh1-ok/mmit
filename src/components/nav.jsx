@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import '../App.css';
+import './LiquidGlass.css';
 import IndianClock from './indianclock';
 import { Typewriter } from 'react-simple-typewriter';
 
 const CommonMenu = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const svgRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,8 +17,32 @@ const CommonMenu = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    // Only Chromium draws the warp; other browsers keep frosted glass
+    if (window.chrome) document.documentElement.classList.add('liquid-warp');
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      const svg = svgRef.current;
+      if (!svg) return;
+      still.matches ? svg.pauseAnimations() : svg.unpauseAnimations();
+    };
+    sync();
+    still.addEventListener('change', sync);
+    return () => still.removeEventListener('change', sync);
+  }, []);
+
   return (
     <>
+      <svg ref={svgRef} width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <filter id="liquid-flow" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4">
+            <animate attributeName="baseFrequency" dur="8s" values="0.008;0.02;0.008" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" scale="60" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+
       <div className="flux-header-top">
         <div className="flux-top-bar">
           <div className="container-fluid px-4">
@@ -39,24 +65,10 @@ const CommonMenu = () => {
             </div>
 
             <span className="brand-text text-dark fw-bold ms-2" style={{ fontSize: '22px', lineHeight: '1.2' }}>
-              <Typewriter
-                words={['MAHAMAYA POLYTECHNIC']}
-                loop={1}
-                cursor=""
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={1000}
-              />
+              <Typewriter words={['MAHAMAYA POLYTECHNIC']} loop={1} cursor="" typeSpeed={70} deleteSpeed={50} delaySpeed={1000} />
               <br />
               <span className="text-warning" style={{ fontSize: '16px' }}>
-                <Typewriter
-                  words={['OF I.T. HARIHARPUR GORAKHPUR']}
-                  loop={1}
-                  cursor=""
-                  typeSpeed={70}
-                  deleteSpeed={50}
-                  delaySpeed={1000}
-                />
+                <Typewriter words={['OF I.T. HARIHARPUR GORAKHPUR']} loop={1} cursor="" typeSpeed={70} deleteSpeed={50} delaySpeed={1000} />
               </span>
             </span>
           </Link>
@@ -78,14 +90,12 @@ const CommonMenu = () => {
               <li className="nav-item">
                 <NavLink className="nav-link flux-link fw-medium" to="/">Home</NavLink>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">About</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
                   <li><Link className="dropdown-item" to="/about">Vision & Mission</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">AICTE</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
@@ -96,7 +106,6 @@ const CommonMenu = () => {
                   <li><Link className="dropdown-item" to="/aicte/accreditation">Accreditation</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Academics</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
@@ -106,7 +115,6 @@ const CommonMenu = () => {
                   <li><Link className="dropdown-item" to="/academics/fee">Fee Structure</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Departments</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
@@ -115,7 +123,6 @@ const CommonMenu = () => {
                   <li><Link className="dropdown-item" to="/departments/information-technology">Information Technology</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Login</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
@@ -123,7 +130,6 @@ const CommonMenu = () => {
                   <li><Link className="dropdown-item" to="/login-mmit-admin">Admin</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item dropdown flux-nav-item">
                 <NavLink className="nav-link flux-link fw-medium dropdown-toggle" to="#" data-bs-toggle="dropdown">Placement</NavLink>
                 <ul className="dropdown-menu flux-dropdown">
@@ -131,11 +137,9 @@ const CommonMenu = () => {
                   <li><Link className="dropdown-item" to="/placement/mass-placed">Mass Placed</Link></li>
                 </ul>
               </li>
-
               <li className="nav-item">
                 <NavLink className="nav-link flux-link fw-medium" to="/gallery">Gallery</NavLink>
               </li>
-
               <li className="nav-item">
                 <NavLink className="nav-link flux-link fw-medium" to="/contact-us">Contact Us</NavLink>
               </li>
