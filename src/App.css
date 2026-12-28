@@ -2,6 +2,13 @@
   position: relative;
   width: 100%;
 }
+.flux-nav-sticky-wrapper .flux-link {
+  font-size: 18px !important;
+}
+
+.flux-nav-sticky-wrapper .dropdown-item {
+  font-size: 16px !important;
+}
 /* Parents must not filter, or the glass cannot see the page behind it */
 .flux-nav-sticky-wrapper .flux-navbar {
   background: transparent !important;
