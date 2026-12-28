@@ -45,21 +45,38 @@ const FeaturesFacilities = () => {
     }
   ];
 
-  return (
-    <section className="py-5 bg-white">
-      <div className="container-fluid px-4 px-md-5">
+    return (
+    <section className="lgf py-5">
+      <style>{`
+        .lgf { background: radial-gradient(circle at 15% 25%, #bcd4ff 0 90px, transparent 220px),
+          radial-gradient(circle at 80% 70%, #d9c8ff 0 100px, transparent 240px), #f4f6fb; }
+        .lgf-card { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px;
+          background: rgba(255,255,255,.35); border: 1px solid #fff;
+          -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6);
+          box-shadow: inset 2px 2px 3px #fff, inset -8px -8px 18px rgba(255,255,255,.5), 0 10px 26px rgba(30,40,90,.14);
+          transition: transform .3s; }
+        .lgf-card:hover { transform: translateY(-6px); }
+        .lgf-card::after { content: ""; position: absolute; inset: -50%; z-index: -1;
+          background: radial-gradient(circle, rgba(255,255,255,.9), transparent 30%);
+          animation: lgf-live 6s ease-in-out infinite alternate; }
+        @keyframes lgf-live { from { transform: translate(-22%,-12%); } to { transform: translate(22%,12%); } }
+        @media (min-width: 992px) {
+          .liquid-warp .lgf-card { backdrop-filter: url(#liquid-flow) blur(4px) saturate(1.6); }
+        }
+        .lgf-card svg { width: 44px; height: 44px; fill: #1a237e; }
+        @media (prefers-reduced-motion: reduce) { .lgf-card::after { animation: none; } }
+      `}</style>
+
+      <div className="container-fluid px-3 px-md-5">
         <h2 className="mb-4 fw-bold text-dark text-uppercase fs-3" style={{ letterSpacing: '0.5px' }}>
           FEATURES & FACILITIES
         </h2>
-        
-        {/* Bootstrap Grid: 1 col on mobile, 2 on tablet, 4 on desktop */}
-        <div className="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
-          {features.map((feature, index) => (
-            <div key={index} className="col">
-              <div className="facility-card p-4 text-center d-flex flex-column align-items-center justify-content-center h-100">
-                <div className="facility-icon mb-3">
-                  {feature.icon}
-                </div>
+
+        <div className="row row-cols-2 row-cols-md-4 g-3 g-md-4">
+          {features.map((feature) => (
+            <div key={feature.title} className="col">
+              <div className="lgf-card p-3 p-md-4 text-center d-flex flex-column align-items-center justify-content-center h-100">
+                <div className="mb-3">{feature.icon}</div>
                 <h6 className="fw-bold m-0 text-dark">{feature.title}</h6>
               </div>
             </div>
@@ -68,6 +85,9 @@ const FeaturesFacilities = () => {
       </div>
     </section>
   );
+}
+
+export default FeaturesFacilities;
 }
 
 export default FeaturesFacilities;
