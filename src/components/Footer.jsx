@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   // 1. Dynamic Stats State
-  const [stats, setStats] = useState({ visitors: 1007, lastUpdated: '1-Nov-2026' });
+  const [stats, setStats] = useState({ visitors: 0, lastUpdated: 'Loading...' });
 
   // 2. Fetch Live Stats from Backend
   useEffect(() => {
@@ -107,8 +107,8 @@ const Footer = () => {
         {/* Developer Credit */}
         <div className="developer-credit text-center py-3 mb-3 border-top border-bottom border-secondary">
           <p className="m-0 text-warning fw-bold" style={{ letterSpacing: '0.5px' }}>
-           This site is developed by <b className=" text-white px-1 rounded"><a href="https://ankush-gkp.netlify.app" className='text-white-50 text-decoration-none'> Ankush Singh </a></b>, Computer Science II<sup>nd</sup> year students <br/>
-           This Site is under Development
+           This site is developed by <b className=" text-white px-1 rounded"><a href="https://ankush-singh-sepia.vercel.app/" className='text-white-50 text-decoration-none'> Ankush Singh </a></b>, Computer Science II<sup>nd</sup> year students <br/>
+           Visit official site:  <b className=" text-white px-1 rounded"><a href="https://mmitgorakhpur.com/" className='text-white-50 text-decoration-none'> - VISIT NOW -</a></b>
           </p>
         </div>
 
